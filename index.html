@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>The Art of Letting Go | 300% Extended Meditation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300&family=Noto+Serif+Thai:wght@300&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container { text-align: center; max-width: 800px; transition: opacity 6s ease; } /* Fade out ช้าลง ๓ เท่า */
+
+        .pali-root {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #222;
+            letter-spacing: 10px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-weight: 200;
+            font-size: 1.6rem;
+            letter-spacing: 0.15em;
+            line-height: 2.2;
+            color: #d1d1d1;
+        }
+
+        .viriya-track {
+            width: 350px;
+            height: 1px;
+            background: #111;
+            margin: 60px auto;
+            position: relative;
+        }
+
+        .viriya-progress {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: #fff;
+            /* ขยายเป็น ๑๕ วินาที (๓๐๐%) เพื่อความสงบนิ่ง */
+            transition: width 15s linear; 
+        }
+
+        .thai-bridge {
+            font-family: 'Noto Serif Thai', serif;
+            font-size: 1.2rem;
+            color: #555;
+            margin-top: 60px;
+            opacity: 0;
+            /* การปรากฏที่นุ่มนวลขึ้น */
+            transition: opacity 4s ease; 
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid #1a1a1a;
+            color: #333;
+            padding: 15px 50px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            transition: 1s;
+        }
+
+        button:hover { border-color: #666; color: #666; }
+
+        .anatta-state { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <audio id="zenBell" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+    <div class="container" id="app">
+        <div class="pali-root">Kamma • Viriya • Anattā</div>
+        
+        <h1>
+            Conscious Action.<br>
+            Relentless Grit.<br>
+            Graceful Letting Go.
+        </h1>
+
+        <div class="viriya-track">
+            <div id="progress" class="viriya-progress"></div>
+        </div>
+
+        <button id="btn" onclick="executeArtisanWorkflow()">ลงมือทำ (Execute)</button>
+
+        <p id="thai" class="thai-bridge">
+            ลงมือทำ (กรรม) | กัดไม่ปล่อย (วิริยะ) | จบที่ปล่อยวาง (อนัตตา)
+        </p>
+    </div>
+
+    <script>
+        function executeArtisanWorkflow() {
+            const bell = document.getElementById('zenBell');
+            const progress = document.getElementById('progress');
+            const thai = document.getElementById('thai');
+            const btn = document.getElementById('btn');
+            const app = document.getElementById('app');
+
+            // ๑. สัญญาณระฆัง ๓ ครั้ง (เว้นจังหวะให้กังวาน)
+            let count = 0;
+            const playBell = setInterval(() => {
+                bell.currentTime = 0;
+                bell.play();
+                count++;
+                if(count >= 3) clearInterval(playBell);
+            }, 1200);
+
+            // ๒. Kamma: การเริ่มต้นที่สงบ
+            btn.style.opacity = '0';
+            setTimeout(() => { btn.style.display = 'none'; }, 1000);
+            
+            // ๓. Viriya: ความเพียรที่ยาวนาน (๑๕ วินาที)
+            setTimeout(() => {
+                progress.style.width = '100%';
+            }, 1000);
+
+            // ๔. ปรากฏคำแปลไทยในวินาทีที่ ๗ ของกระบวนการ (เพื่อให้มีจังหวะอ่านอังกฤษก่อน)
+            setTimeout(() => { 
+                thai.style.opacity = '1'; 
+            }, 7000);
+
+            // ๕. Anatta: การปล่อยวางที่ละเมียดละไม (เริ่มจางหายหลังผ่านไป ๒๐ วินาที)
+            setTimeout(() => {
+                app.classList.add('anatta-state');
+                // คืนสู่ความว่างเปล่าถาวร หรือรีเซ็ตเพื่อเริ่มใหม่
+                setTimeout(() => { location.reload(); }, 8000);
+            }, 20000); 
+        }
+    </script>
+</body>
+</html>
